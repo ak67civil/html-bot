@@ -59,6 +59,13 @@ def register_fonts() -> None:
         return
     here = os.path.dirname(os.path.abspath(__file__))
     folders = [here, os.path.join(here, "fonts"), "/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/dejavu"]
+    try:  # the matplotlib package ships the same DejaVu fonts, so no font files need to be uploaded
+        import importlib.util
+        spec = importlib.util.find_spec("matplotlib")
+        if spec and spec.submodule_search_locations:
+            folders.append(os.path.join(list(spec.submodule_search_locations)[0], "mpl-data", "fonts", "ttf"))
+    except Exception:
+        pass
     for name, filename in _FONT_FILES.items():
         for folder in folders:
             candidate = os.path.join(folder, filename)
@@ -66,7 +73,7 @@ def register_fonts() -> None:
                 pdfmetrics.registerFont(TTFont(name, candidate))
                 break
         else:
-            raise RuntimeError(f"Font file {filename} was not found. Upload it next to the bot code.")
+            raise RuntimeError(f"Font file {filename} was not found. Add matplotlib to requirements.txt or upload the font.")
     pdfmetrics.registerFontFamily(FONT, normal=FONT, bold=FONT_B, italic=FONT_I, boldItalic=FONT_BI)
     _fonts_ready = True
 
