@@ -1,0 +1,15 @@
+{
+  "name": "Test Series PDF Converter",
+  "description": "Converts offline mock-test HTML files into branded PDFs.",
+  "stack": "heroku-24",
+  "env": {
+    "API_ID": {"description": "From https://my.telegram.org", "required": true},
+    "API_HASH": {"description": "From https://my.telegram.org", "required": true},
+    "BOT_TOKEN": {"description": "From @BotFather", "required": true},
+    "OWNER_ID": {"description": "Your numeric Telegram user ID", "required": true},
+    "MONGO_URI": {"description": "MongoDB connection string (keeps admins after restarts)", "required": false},
+    "BRAND_NAME": {"value": "TAUFEEQUE ♥", "required": false}
+  },
+  "formation": {"worker": {"quantity": 1, "size": "eco"}},
+  "buildpacks": [{"url": "heroku/python"}]
+}
