@@ -6,3 +6,4 @@ Pillow>=10.0
 lxml>=5.0
 requests>=2.31
 matplotlib>=3.8
+pypdf>=4.0
